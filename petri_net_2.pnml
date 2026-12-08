@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="proud_azure_fox" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>proud_azure_fox</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="p-p1-98e576a3">
+        <name>
+          <text>P1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-624" y="-275"/>
+        </graphics>
+      </place>
+      <place id="p-p2-85e1fcce">
+        <name>
+          <text>P2</text>
+        </name>
+        <graphics>
+          <position x="-302" y="-277"/>
+        </graphics>
+      </place>
+      <place id="p-p3-eadc7ce5">
+        <name>
+          <text>P3</text>
+        </name>
+        <graphics>
+          <position x="-467" y="-64"/>
+        </graphics>
+      </place>
+      <place id="p-p4-9f8e1ff3">
+        <name>
+          <text>P4</text>
+        </name>
+        <graphics>
+          <position x="566" y="-281"/>
+        </graphics>
+      </place>
+      <place id="p-p5-3792ea48">
+        <name>
+          <text>P5</text>
+        </name>
+        <graphics>
+          <position x="857" y="-280"/>
+        </graphics>
+      </place>
+      <place id="p-p6-1fb37f7d">
+        <name>
+          <text>P6</text>
+        </name>
+        <initialMarking>
+          <text>72</text>
+        </initialMarking>
+        <graphics>
+          <position x="-298" y="166"/>
+        </graphics>
+      </place>
+      <place id="p-p7-292e11df">
+        <name>
+          <text>P7</text>
+        </name>
+        <graphics>
+          <position x="-28" y="-64"/>
+        </graphics>
+      </place>
+      <place id="p-p8-7ceba253">
+        <name>
+          <text>P8</text>
+        </name>
+        <graphics>
+          <position x="-445" y="445"/>
+        </graphics>
+      </place>
+      <place id="p-p9-3fd66866">
+        <name>
+          <text>P9</text>
+        </name>
+        <graphics>
+          <position x="110" y="170"/>
+        </graphics>
+      </place>
+      <place id="p-p10-e7593826">
+        <name>
+          <text>P10</text>
+        </name>
+        <graphics>
+          <position x="-21" y="321"/>
+        </graphics>
+      </place>
+      <place id="p-p11-abc577f8">
+        <name>
+          <text>P11</text>
+        </name>
+        <graphics>
+          <position x="296" y="32"/>
+        </graphics>
+      </place>
+      <place id="p-p12-830a58c8">
+        <name>
+          <text>P12</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="303" y="341"/>
+        </graphics>
+      </place>
+      <place id="p-p13-5211906a">
+        <name>
+          <text>P13</text>
+        </name>
+        <graphics>
+          <position x="565" y="450"/>
+        </graphics>
+      </place>
+      <place id="p-p14-680770be">
+        <name>
+          <text>P14</text>
+        </name>
+        <graphics>
+          <position x="431" y="189"/>
+        </graphics>
+      </place>
+      <transition id="t-t1-f01a0f43">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.2</timeDelay>
+          <delayMeanValue>0.2</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="-465" y="-274"/>
+        </graphics>
+      </transition>
+      <transition id="t-t2-7686aba0">
+        <name>
+          <text>T2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="-302" y="-69"/>
+        </graphics>
+      </transition>
+      <transition id="t-t3-0a055047">
+        <name>
+          <text>T3</text>
+        </name>
+        <graphics>
+          <position x="-30" y="-280"/>
+        </graphics>
+      </transition>
+      <transition id="t-t4-5dfb3093">
+        <name>
+          <text>T4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>3</priority>
+          <probability>0.8</probability>
+        </toolspecific>
+        <graphics>
+          <position x="713" y="-281"/>
+        </graphics>
+      </transition>
+      <transition id="t-t5-a52ac1aa">
+        <name>
+          <text>T5</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>2</priority>
+        </toolspecific>
+        <graphics>
+          <position x="-296" y="442"/>
+        </graphics>
+      </transition>
+      <transition id="t-t6-789f0758">
+        <name>
+          <text>T6</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>3.0</timeDelay>
+          <delayMeanValue>3.0</delayMeanValue>
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="-29" y="167"/>
+        </graphics>
+      </transition>
+      <transition id="t-t7-eaa1f478">
+        <name>
+          <text>T7</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="104" y="33"/>
+        </graphics>
+      </transition>
+      <transition id="t-t8-1cdc94ce">
+        <name>
+          <text>T8</text>
+        </name>
+        <graphics>
+          <position x="111" y="318"/>
+        </graphics>
+      </transition>
+      <transition id="t-t9-72606545">
+        <name>
+          <text>T9</text>
+        </name>
+        <graphics>
+          <position x="426" y="34"/>
+        </graphics>
+      </transition>
+      <transition id="t-t10-4fc01579">
+        <name>
+          <text>T10</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>4.0</timeDelay>
+          <delayMeanValue>4.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="299" y="180"/>
+        </graphics>
+      </transition>
+      <transition id="t-t11-439f1eff">
+        <name>
+          <text>T11</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>3</priority>
+          <probability>0.2</probability>
+        </toolspecific>
+        <graphics>
+          <position x="572" y="-64"/>
+        </graphics>
+      </transition>
+      <arc id="arc-09c0af45" source="p-p1-98e576a3" target="t-t1-f01a0f43">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-5d51ee56" source="p-p2-85e1fcce" target="t-t2-7686aba0">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-ecfc18dc" source="p-p2-85e1fcce" target="t-t3-0a055047">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-a094007b" source="p-p4-9f8e1ff3" target="t-t4-5dfb3093">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-617425cd" source="p-p6-1fb37f7d" target="t-t2-7686aba0">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-1ceb99ab" source="p-p6-1fb37f7d" target="t-t5-a52ac1aa">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-227d0491" source="p-p7-292e11df" target="t-t6-789f0758">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-feda370d" source="p-p9-3fd66866" target="t-t6-789f0758">
+        <inscription>
+          <text>1</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="arc-2caa57cd" source="p-p7-292e11df" target="t-t7-eaa1f478">
+        <inscription>
+          <text>54</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="arc-0a291101" source="p-p9-3fd66866" target="t-t8-1cdc94ce">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-06f62c8c" source="p-p11-abc577f8" target="t-t7-eaa1f478">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-da008bf1" source="p-p11-abc577f8" target="t-t9-72606545">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b2064060" source="p-p12-830a58c8" target="t-t10-4fc01579">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-3214c38e" source="p-p4-9f8e1ff3" target="t-t11-439f1eff">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-e71b512a" source="p-p13-5211906a" target="t-t5-a52ac1aa">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-3f5eab91" source="t-t1-f01a0f43" target="p-p1-98e576a3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-1579975b" source="t-t1-f01a0f43" target="p-p2-85e1fcce">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-39d0e818" source="t-t2-7686aba0" target="p-p3-eadc7ce5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-bdc736b8" source="t-t3-0a055047" target="p-p4-9f8e1ff3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-5e48bca3" source="t-t4-5dfb3093" target="p-p5-3792ea48">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-7c6d64a5" source="t-t2-7686aba0" target="p-p7-292e11df">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-2e8da821" source="t-t5-a52ac1aa" target="p-p8-7ceba253">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-63128fb6" source="t-t6-789f0758" target="p-p6-1fb37f7d">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-4e02e4df" source="t-t7-eaa1f478" target="p-p9-3fd66866">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-59324eaa" source="t-t8-1cdc94ce" target="p-p10-e7593826">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-d8dc635f" source="t-t10-4fc01579" target="p-p12-830a58c8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-505c95d4" source="t-t10-4fc01579" target="p-p11-abc577f8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-16e8ea7a" source="t-t11-439f1eff" target="p-p7-292e11df">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-fa57a6cc" source="t-t11-439f1eff" target="p-p13-5211906a">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-2306a00b" source="t-t9-72606545" target="p-p14-680770be">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>

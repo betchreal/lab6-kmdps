@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Сервери та спільна БД</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="P_gen">
+        <name>
+          <text>Генератор запитів</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="65" y="714"/>
+        </graphics>
+      </place>
+      <place id="P_arrived">
+        <name>
+          <text>Запит надійшов</text>
+        </name>
+        <graphics>
+          <position x="415" y="714"/>
+        </graphics>
+      </place>
+      <place id="P_db">
+        <name>
+          <text>Вільні з'єднання БД</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <graphics>
+          <position x="1869" y="714"/>
+        </graphics>
+      </place>
+      <place id="M_req">
+        <name>
+          <text>Запит до сервера</text>
+        </name>
+        <graphics>
+          <position x="597" y="429"/>
+        </graphics>
+      </place>
+      <place id="M_queue">
+        <name>
+          <text>Черга запитів</text>
+        </name>
+        <graphics>
+          <position x="960" y="429"/>
+        </graphics>
+      </place>
+      <place id="M_wait">
+        <name>
+          <text>Очікує ядро</text>
+        </name>
+        <graphics>
+          <position x="1324" y="429"/>
+        </graphics>
+      </place>
+      <place id="M_result">
+        <name>
+          <text>Результат обчислено</text>
+        </name>
+        <graphics>
+          <position x="1687" y="429"/>
+        </graphics>
+      </place>
+      <place id="M_written">
+        <name>
+          <text>Записано в БД</text>
+        </name>
+        <graphics>
+          <position x="2051" y="429"/>
+        </graphics>
+      </place>
+      <place id="M_done">
+        <name>
+          <text>Оброблені запити</text>
+        </name>
+        <graphics>
+          <position x="2414" y="429"/>
+        </graphics>
+      </place>
+      <place id="M_rejected">
+        <name>
+          <text>Відхилені запити</text>
+        </name>
+        <graphics>
+          <position x="779" y="52"/>
+        </graphics>
+      </place>
+      <place id="M_threads">
+        <name>
+          <text>Вільні потоки</text>
+        </name>
+        <initialMarking>
+          <text>8</text>
+        </initialMarking>
+        <graphics>
+          <position x="1142" y="220"/>
+        </graphics>
+      </place>
+      <place id="M_cores">
+        <name>
+          <text>Вільні ядра</text>
+        </name>
+        <initialMarking>
+          <text>4</text>
+        </initialMarking>
+        <graphics>
+          <position x="1505" y="220"/>
+        </graphics>
+      </place>
+      <place id="A_req">
+        <name>
+          <text>Запит до сервера</text>
+        </name>
+        <graphics>
+          <position x="597" y="1000"/>
+        </graphics>
+      </place>
+      <place id="A_queue">
+        <name>
+          <text>Черга запитів</text>
+        </name>
+        <graphics>
+          <position x="960" y="1000"/>
+        </graphics>
+      </place>
+      <place id="A_wait">
+        <name>
+          <text>Очікує ядро</text>
+        </name>
+        <graphics>
+          <position x="1324" y="1000"/>
+        </graphics>
+      </place>
+      <place id="A_result">
+        <name>
+          <text>Результат обчислено</text>
+        </name>
+        <graphics>
+          <position x="1687" y="1000"/>
+        </graphics>
+      </place>
+      <place id="A_written">
+        <name>
+          <text>Записано в БД</text>
+        </name>
+        <graphics>
+          <position x="2051" y="1000"/>
+        </graphics>
+      </place>
+      <place id="A_done">
+        <name>
+          <text>Оброблені запити</text>
+        </name>
+        <graphics>
+          <position x="2414" y="1000"/>
+        </graphics>
+      </place>
+      <place id="A_rejected">
+        <name>
+          <text>Відхилені запити</text>
+        </name>
+        <graphics>
+          <position x="779" y="1376"/>
+        </graphics>
+      </place>
+      <place id="A_threads">
+        <name>
+          <text>Вільні потоки</text>
+        </name>
+        <initialMarking>
+          <text>4</text>
+        </initialMarking>
+        <graphics>
+          <position x="1142" y="1207"/>
+        </graphics>
+      </place>
+      <place id="A_cores">
+        <name>
+          <text>Вільні ядра</text>
+        </name>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+        <graphics>
+          <position x="1505" y="1207"/>
+        </graphics>
+      </place>
+      <transition id="T_arrive">
+        <name>
+          <text>Надходження запиту</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>10.0</timeDelay>
+          <delayMeanValue>10.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="234" y="714"/>
+        </graphics>
+      </transition>
+      <transition id="T_to_main">
+        <name>
+          <text>На головний сервер</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>2</priority>
+          <probability>0.7</probability>
+        </toolspecific>
+        <graphics>
+          <position x="416" y="429"/>
+        </graphics>
+      </transition>
+      <transition id="T_to_aux">
+        <name>
+          <text>На допоміжний сервер</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>2</priority>
+          <probability>0.3</probability>
+        </toolspecific>
+        <graphics>
+          <position x="416" y="1000"/>
+        </graphics>
+      </transition>
+      <transition id="M_enter">
+        <name>
+          <text>Вхід у чергу</text>
+        </name>
+        <graphics>
+          <position x="779" y="429"/>
+        </graphics>
+      </transition>
+      <transition id="M_reject">
+        <name>
+          <text>Відмова (черга повна)</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="780" y="234"/>
+        </graphics>
+      </transition>
+      <transition id="M_thread">
+        <name>
+          <text>Виділення потоку</text>
+        </name>
+        <graphics>
+          <position x="1142" y="429"/>
+        </graphics>
+      </transition>
+      <transition id="M_compute">
+        <name>
+          <text>Обчислення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>30.0</timeDelay>
+          <delayMeanValue>30.0</delayMeanValue>
+          <standardDeviation>10.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1505" y="429"/>
+        </graphics>
+      </transition>
+      <transition id="M_db">
+        <name>
+          <text>Запис у БД</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>15.0</timeDelay>
+          <delayMeanValue>15.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1869" y="429"/>
+        </graphics>
+      </transition>
+      <transition id="M_reply">
+        <name>
+          <text>Відповідь користувачу</text>
+        </name>
+        <graphics>
+          <position x="2233" y="429"/>
+        </graphics>
+      </transition>
+      <transition id="A_enter">
+        <name>
+          <text>Вхід у чергу</text>
+        </name>
+        <graphics>
+          <position x="779" y="1000"/>
+        </graphics>
+      </transition>
+      <transition id="A_reject">
+        <name>
+          <text>Відмова (черга повна)</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="780" y="1194"/>
+        </graphics>
+      </transition>
+      <transition id="A_thread">
+        <name>
+          <text>Виділення потоку</text>
+        </name>
+        <graphics>
+          <position x="1142" y="1000"/>
+        </graphics>
+      </transition>
+      <transition id="A_compute">
+        <name>
+          <text>Обчислення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>50.0</timeDelay>
+          <delayMeanValue>50.0</delayMeanValue>
+          <standardDeviation>10.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1505" y="1000"/>
+        </graphics>
+      </transition>
+      <transition id="A_db">
+        <name>
+          <text>Запис у БД</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>15.0</timeDelay>
+          <delayMeanValue>15.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1869" y="1000"/>
+        </graphics>
+      </transition>
+      <transition id="A_reply">
+        <name>
+          <text>Відповідь користувачу</text>
+        </name>
+        <graphics>
+          <position x="2233" y="1000"/>
+        </graphics>
+      </transition>
+      <arc id="a1" source="P_gen" target="T_arrive">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="P_arrived" target="T_to_main">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="P_arrived" target="T_to_aux">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m1" source="M_req" target="M_enter">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m3" source="M_req" target="M_reject">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m4" source="M_queue" target="M_reject">
+        <inscription>
+          <text>1000</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="m6" source="M_queue" target="M_thread">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m7" source="M_threads" target="M_thread">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m9" source="M_wait" target="M_compute">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m10" source="M_cores" target="M_compute">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m13" source="M_result" target="M_db">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m14" source="P_db" target="M_db">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m17" source="M_written" target="M_reply">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n1" source="A_req" target="A_enter">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n3" source="A_req" target="A_reject">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n4" source="A_queue" target="A_reject">
+        <inscription>
+          <text>1000</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="n6" source="A_queue" target="A_thread">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n7" source="A_threads" target="A_thread">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n9" source="A_wait" target="A_compute">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n10" source="A_cores" target="A_compute">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n13" source="A_result" target="A_db">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n14" source="P_db" target="A_db">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n17" source="A_written" target="A_reply">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="T_arrive" target="P_gen">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="T_arrive" target="P_arrived">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="T_to_main" target="M_req">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="T_to_aux" target="A_req">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m2" source="M_enter" target="M_queue">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m5" source="M_reject" target="M_rejected">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m8" source="M_thread" target="M_wait">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m11" source="M_compute" target="M_cores">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m12" source="M_compute" target="M_result">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m15" source="M_db" target="P_db">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m16" source="M_db" target="M_written">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m18" source="M_reply" target="M_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m19" source="M_reply" target="M_threads">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n2" source="A_enter" target="A_queue">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n5" source="A_reject" target="A_rejected">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n8" source="A_thread" target="A_wait">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n11" source="A_compute" target="A_cores">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n12" source="A_compute" target="A_result">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n15" source="A_db" target="P_db">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n16" source="A_db" target="A_written">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n18" source="A_reply" target="A_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="n19" source="A_reply" target="A_threads">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>
